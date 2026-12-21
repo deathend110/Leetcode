@@ -36,33 +36,19 @@ s 中 至少存在一个 单词
 '''
 
 
-
+# 去除空格-反转列表-翻转单词
 class Solution:
     def reverseWords(self, s: str) -> str:
-        s_reverse = self.reverse(s)
-        lenght = len(s_reverse)
-        words = []
-        left = 0
-        right = 0
-        while left < lenght:
-            if s_reverse[left] == ' ': 
-                left += 1
-                continue
+        words = s.split()
+        length = len(words)
+        left = 0; right = length - 1
 
-            right = left + 1
-            while right < lenght and s_reverse[right] != ' ':
-                right += 1
+        while left < right:
+            words[left], words[right] = words[right], words[left]
+            left+=1
+            right-=1
 
-            words.append(self.reverse(s_reverse[left:right]))       
-            left = right + 1
-
-        res = ""
-        for i in range(len(words)-1):
-            res = res + words[i] + ' '
-        return res + words[len(words)-1]
-
-    def reverse(self, s: str) -> str:
-        return s[::-1]
+        return " ".join(words)
 
 if __name__ == "__main__":
     solution = Solution()
