@@ -21,26 +21,22 @@ fgabcde
 1 <= s.length < 10000;
 '''
 
+def reverseStr(s: list)->list:
+    return s[::-1]
+
 
 s = "abcdefg"
 s = list(s)
 k = 2
-k = int(input())
-s = list(input())
+# k = int(input())
+# s = list(input())
 
 length = len(s)
 distance = length - k
 left = 0
 right = distance
 
-while right < length:
-
-    i = right
-    count = 0
-    while count < distance and i > 0:
-        s[i-1], s[i]= s[i], s[i-1] 
-        i-=1
-        count += 1
-    right += 1
-
+s[left:right] = reverseStr(s[left:right])
+s[right:] = reverseStr(s[right:])
+s.reverse()
 print("".join(s))
