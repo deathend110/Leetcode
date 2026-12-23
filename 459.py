@@ -26,11 +26,14 @@ s 由小写英文字母组成
 
 class Solution:
     def repeatedSubstringPattern(self, s: str) -> bool:
-        nxt = self.getNext(s)
-        # 不是最长相等前后缀的子串 且 能被s 长度整除 即存在repea
-        length = len(s)
-        if nxt[length-1] != 0 and length % (length - nxt[length-1]) == 0:
+        # s本身前后重叠，去除首尾后在S+S中间能发现S说明S是可以由其子串重复构成
+        s_new = list(s + s)
+        s_new.pop(0)
+        s_new.pop(-1)
+        s_new = "".join(s_new)
+        if s_new.find(s) != -1:
             return True
+        
         return False
 
     def getNext(self, s: str) -> list[int]:
