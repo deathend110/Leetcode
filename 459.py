@@ -29,11 +29,11 @@ class Solution:
         nxt = self.getNext(s)
         # 不是最长相等前后缀的子串 且 能被s 长度整除 即存在repea
         length = len(s)
-        if nxt[length-1] != 0 and length % (length - nxt[length-1]):
+        if nxt[length-1] != 0 and length % (length - nxt[length-1]) == 0:
             return True
         return False
 
-    def getNext(self, s: str) -> str:
+    def getNext(self, s: str) -> list[int]:
         length = len(s)
         nxt = [0 for _ in range(length)]
         # j代表当前子串的最长相等前后缀的长度
